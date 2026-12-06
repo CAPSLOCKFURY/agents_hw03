@@ -1,0 +1,720 @@
+{
+  "model": "gemini-flash-lite-latest (offline-demo mode)",
+  "execution_mode": "offline-demo",
+  "knowledge_base_docs_count": 10,
+  "agentic_rag_demo": {
+    "without_rag": {
+      "agent_type": "ReAct",
+      "query": "Який статус та яка сума у замовлення ORD-1002?",
+      "final_answer": "Замовлення ORD-1002 (Бездротові навушники SoundMax, Максим Шевченко): статус delivered, сума 4 500 грн.",
+      "steps": 2,
+      "tools_used": [
+        "get_order_details"
+      ],
+      "termination_reason": "completed",
+      "elapsed_seconds": 0.0,
+      "trajectory": [
+        {
+          "timestamp": "2026-11-25T17:16:28.837190+00:00",
+          "node": "agent",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "get_order_details",
+              "args": {
+                "order_id": "ORD-1002"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.837716+00:00",
+          "node": "safe_tools",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "tool_name": "get_order_details",
+          "tool_args": {
+            "order_id": "ORD-1002"
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "order_id": "ORD-1002",
+              "customer_name": "Максим Шевченко",
+              "customer_tier": "standard",
+              "sku": "SKU-HDP500",
+              "product_name": "Бездротові навушники SoundMax",
+              "category": "electronics",
+              "amount_uah": 4500.0,
+              "status": "delivered",
+              "days_since_delivery": 10,
+              "warehouse": "lviv",
+              "payment_method": "original_card"
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.837716+00:00",
+          "node": "agent",
+          "step": 2,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [],
+          "assistant_text_preview": "Замовлення ORD-1002 (Бездротові навушники SoundMax, Максим Шевченко): статус delivered, сума 4 500 грн."
+        }
+      ]
+    },
+    "with_rag": {
+      "agent_type": "ReAct",
+      "query": "Клієнт Ірина (замовлення ORD-1003) просто передумала (changed_mind) і хоче повернути товар. Перевір замовлення, уточни правила магазину в базі знань щодо незворотних категорій і поясни рішення.",
+      "final_answer": "Замовлення ORD-1003 (Електрична зубна щітка CleanPro, 1 800 грн) належить до категорії 'hygiene' (засоби гігієни). Згідно з правилами магазину (документ policy_non_returnable), товари гігієни належної якості не підлягають поверненню з причини 'changed_mind'. Повернення можливе лише у разі підтвердженого браку або помилки комплектації.",
+      "steps": 4,
+      "tools_used": [
+        "get_order_details",
+        "search_knowledge_base",
+        "calculate_refund_eligibility"
+      ],
+      "termination_reason": "completed",
+      "elapsed_seconds": 0.015,
+      "trajectory": [
+        {
+          "timestamp": "2026-11-25T17:16:28.847406+00:00",
+          "node": "agent",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "get_order_details",
+              "args": {
+                "order_id": "ORD-1003"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.849234+00:00",
+          "node": "safe_tools",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "tool_name": "get_order_details",
+          "tool_args": {
+            "order_id": "ORD-1003"
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "order_id": "ORD-1003",
+              "customer_name": "Ірина Мельник",
+              "customer_tier": "standard",
+              "sku": "SKU-HYG101",
+              "product_name": "Електрична зубна щітка CleanPro",
+              "category": "hygiene",
+              "amount_uah": 1800.0,
+              "status": "delivered",
+              "days_since_delivery": 3,
+              "warehouse": "odesa",
+              "payment_method": "original_card"
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.850286+00:00",
+          "node": "agent",
+          "step": 2,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "search_knowledge_base",
+              "args": {
+                "query": "незворотні категорії засоби гігієни changed_mind",
+                "top_k": 2
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.854778+00:00",
+          "node": "safe_tools",
+          "step": 2,
+          "elapsed_sec": 0.0,
+          "tool_name": "search_knowledge_base",
+          "tool_args": {
+            "query": "незворотні категорії засоби гігієни changed_mind",
+            "top_k": 2
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "query": "незворотні категорії засоби гігієни changed_mind",
+              "category_filter": null,
+              "total_indexed_docs": 10,
+              "matches": [
+                {
+                  "id": "policy_non_returnable",
+                  "title": "Категорії товарів, що не підлягають поверненню належної якості",
+                  "category": "restrictions",
+                  "similarity": 0.2689,
+                  "content": "Категорії товарів, що не підлягають поверненню належної якості. Товари категорій 'hygiene' (засоби гігієни), 'digital_license' (активовані цифрові ключі та ПЗ) і 'perishable' (швидкопсувні продукти) не підлягають поверненню, якщо вони належної якості (причина 'changed_mind'). Виняток — підтверджений заводський брак ('damaged') або помилка комплектації ('wrong_item'), коли повернення дозволене у повному обсязі."
+                },
+                {
+                  "id": "policy_standard_return",
+                  "title": "Стандартна політика повернення товарів (14 днів)",
+                  "category": "returns",
+                  "similarity": 0.2583,
+                  "content": "Стандартна політика повернення товарів (14 днів). Згідно із законодавством та правилами магазину, стандартний клієнт має право повернути товар належної якості протягом 14 календарних днів з моменту отримання замовлення. Товар не повинен мати слідів використання, мають бути збережені заводське пакування та пломби. При поверненні з причини 'changed_mind' (передумав) вартість зворотної доставки (120 грн) утримується із суми повернення для стандартних клієнтів."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.854778+00:00",
+          "node": "agent",
+          "step": 3,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "calculate_refund_eligibility",
+              "args": {
+                "order_id": "ORD-1003",
+                "reason": "changed_mind"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.860805+00:00",
+          "node": "safe_tools",
+          "step": 3,
+          "elapsed_sec": 0.015,
+          "tool_name": "calculate_refund_eligibility",
+          "tool_args": {
+            "order_id": "ORD-1003",
+            "reason": "changed_mind"
+          },
+          "is_risky": false,
+          "duration_ms": 15.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "order_id": "ORD-1003",
+              "eligible": false,
+              "recommended_refund_uah": 0.0,
+              "reason_explanation": "Категорія 'hygiene' не підлягає поверненню належної якості (причина 'changed_mind').",
+              "requires_human_approval": false
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.860805+00:00",
+          "node": "agent",
+          "step": 4,
+          "elapsed_sec": 0.015,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [],
+          "assistant_text_preview": "Замовлення ORD-1003 (Електрична зубна щітка CleanPro, 1 800 грн) належить до категорії 'hygiene' (засоби гігієни). Згідно з правилами магазину (документ policy_non_returnable), товари гігієни належної якості не підлягають поверненню з причини 'change"
+        }
+      ]
+    }
+  },
+  "react_vs_plan_execute": {
+    "task_query": "VIP-клієнт отримав пошкоджений товар у замовленні ORD-1001. 1) Перевір деталі замовлення; 2) Перевір наявність цього SKU на всіх складах (all) для можливої заміни; 3) Уточни в базі знань політику щодо пошкоджених товарів дорожче 5000 грн; 4) Розрахуй точну суму повернення та бонусів при способі store_credit. Повернення коштів поки НЕ виконуй — дай структуровану рекомендацію.",
+    "metrics": [
+      {
+        "agent": "ReAct",
+        "steps": 5,
+        "tool_calls_count": 4,
+        "tools_used": [
+          "get_order_details",
+          "check_inventory",
+          "search_knowledge_base",
+          "calculate_refund_eligibility"
+        ],
+        "elapsed_seconds": 0.016,
+        "answer_chars": 528
+      },
+      {
+        "agent": "Plan-and-Execute",
+        "steps": 2,
+        "replan_iterations": 2,
+        "tool_calls_count": 4,
+        "tools_used": [
+          "get_order_details",
+          "check_inventory",
+          "search_knowledge_base",
+          "calculate_refund_eligibility"
+        ],
+        "elapsed_seconds": 0.015,
+        "answer_chars": 620
+      }
+    ],
+    "react_result": {
+      "agent_type": "ReAct",
+      "query": "VIP-клієнт отримав пошкоджений товар у замовленні ORD-1001. 1) Перевір деталі замовлення; 2) Перевір наявність цього SKU на всіх складах (all) для можливої заміни; 3) Уточни в базі знань політику щодо пошкоджених товарів дорожче 5000 грн; 4) Розрахуй точну суму повернення та бонусів при способі store_credit. Повернення коштів поки НЕ виконуй — дай структуровану рекомендацію.",
+      "final_answer": "Рекомендація по замовленню ORD-1001 (VIP-клієнт Олена Коваленко, Ноутбук Ultrabook Pro 14):\n1. Деталі: доставлено 5 днів тому, сума 32 000 грн.\n2. Склади (із fallback-реплікою через збій вузла odesa): Київ — 0, Львів — 3, Одеса — 2, Дніпро — 1.\n3. Політика пошкоджених товарів >5000 грн: 100% повернення без утримань + 5% компенсаційного бонусу.\n4. Розрахунок при store_credit: повернення 32 000 грн + 3 200 грн бонусів (5% за пошкодження + 5% за store_credit).\nФінансова операція очікує схвалення оператора (Human-in-the-Loop).",
+      "steps": 5,
+      "tools_used": [
+        "get_order_details",
+        "check_inventory",
+        "search_knowledge_base",
+        "calculate_refund_eligibility"
+      ],
+      "termination_reason": "completed",
+      "elapsed_seconds": 0.016,
+      "trajectory": [
+        {
+          "timestamp": "2026-11-25T17:16:28.869603+00:00",
+          "node": "agent",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "get_order_details",
+              "args": {
+                "order_id": "ORD-1001"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.871722+00:00",
+          "node": "safe_tools",
+          "step": 1,
+          "elapsed_sec": 0.0,
+          "tool_name": "get_order_details",
+          "tool_args": {
+            "order_id": "ORD-1001"
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "order_id": "ORD-1001",
+              "customer_name": "Олена Коваленко",
+              "customer_tier": "vip",
+              "sku": "SKU-LAP2025",
+              "product_name": "Ноутбук Ultrabook Pro 14",
+              "category": "electronics",
+              "amount_uah": 32000.0,
+              "status": "delivered",
+              "days_since_delivery": 5,
+              "warehouse": "kyiv",
+              "payment_method": "original_card"
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.872251+00:00",
+          "node": "agent",
+          "step": 2,
+          "elapsed_sec": 0.0,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "check_inventory",
+              "args": {
+                "sku": "SKU-LAP2025",
+                "warehouse": "all"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.874596+00:00",
+          "node": "safe_tools",
+          "step": 2,
+          "elapsed_sec": 0.016,
+          "tool_name": "check_inventory",
+          "tool_args": {
+            "sku": "SKU-LAP2025",
+            "warehouse": "all"
+          },
+          "is_risky": false,
+          "duration_ms": 16.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "sku": "SKU-LAP2025",
+              "requested_warehouse": "all",
+              "stock_by_warehouse": {
+                "kyiv": 0,
+                "lviv": 3,
+                "odesa": 2,
+                "dnipro": 1
+              },
+              "total_available": 6,
+              "in_stock": true,
+              "recommended_warehouses": [
+                "lviv",
+                "odesa",
+                "dnipro"
+              ],
+              "data_source": "backup_warehouse_replica",
+              "fallback_triggered": true,
+              "fallback_reason": "Основний сервіс складу тимчасово недоступний для вузлів: odesa."
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.874596+00:00",
+          "node": "agent",
+          "step": 3,
+          "elapsed_sec": 0.016,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "search_knowledge_base",
+              "args": {
+                "query": "пошкоджений товар 5000 грн бонус заміна",
+                "top_k": 2
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.879036+00:00",
+          "node": "safe_tools",
+          "step": 3,
+          "elapsed_sec": 0.016,
+          "tool_name": "search_knowledge_base",
+          "tool_args": {
+            "query": "пошкоджений товар 5000 грн бонус заміна",
+            "top_k": 2
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "query": "пошкоджений товар 5000 грн бонус заміна",
+              "category_filter": null,
+              "total_indexed_docs": 10,
+              "matches": [
+                {
+                  "id": "policy_damaged_item",
+                  "title": "Правила повернення та заміни пошкодженого товару",
+                  "category": "returns",
+                  "similarity": 0.4443,
+                  "content": "Правила повернення та заміни пошкодженого товару. Якщо клієнт отримав пошкоджений товар (причина 'damaged') або не той товар ('wrong_item'), магазин гарантує 100% повернення коштів без будь-яких утримань за доставку, або миттєву безкоштовну заміну за наявності товару на складі. Для пошкоджених товарів вартістю понад 5000 грн додатково нараховується компенсаційний бонус 5% або пріоритетна експрес-заміна з найближчого складу."
+                },
+                {
+                  "id": "policy_exchange_process",
+                  "title": "Процедура обміну товару на аналогічний",
+                  "category": "returns",
+                  "similarity": 0.2597,
+                  "content": "Процедура обміну товару на аналогічний. Якщо клієнт бажає обміняти пошкоджений або невідповідний товар на новий, оператор спершу перевіряє наявність SKU на регіональних складах. Якщо основний склад тимчасово недоступний або товар закінчився, система автоматично виконує пошук на резервних складах. Обмін оформлюється лише за наявності щонайменше 1 одиниці товару в доступному залишку; інакше пропонується повне повернення коштів."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.879036+00:00",
+          "node": "agent",
+          "step": 4,
+          "elapsed_sec": 0.016,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [
+            {
+              "name": "calculate_refund_eligibility",
+              "args": {
+                "order_id": "ORD-1001",
+                "reason": "damaged",
+                "preferred_method": "store_credit"
+              }
+            }
+          ],
+          "assistant_text_preview": ""
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.879036+00:00",
+          "node": "safe_tools",
+          "step": 4,
+          "elapsed_sec": 0.016,
+          "tool_name": "calculate_refund_eligibility",
+          "tool_args": {
+            "order_id": "ORD-1001",
+            "reason": "damaged",
+            "preferred_method": "store_credit"
+          },
+          "is_risky": false,
+          "duration_ms": 0.0,
+          "result": {
+            "status": "ok",
+            "data": {
+              "order_id": "ORD-1001",
+              "customer_tier": "vip",
+              "eligible": true,
+              "original_amount_uah": 32000.0,
+              "deduction_uah": 0.0,
+              "recommended_refund_uah": 32000.0,
+              "extra_bonus_store_credit_uah": 3200.0,
+              "preferred_method": "store_credit",
+              "requires_human_approval": true,
+              "policy_notes": [
+                "Додатковий компенсаційний бонус 5% за пошкоджений товар дорожче 5000 грн.",
+                "Додатковий бонус +5% за вибір повернення на бонусний рахунок (store_credit)."
+              ]
+            }
+          }
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.879036+00:00",
+          "node": "agent",
+          "step": 5,
+          "elapsed_sec": 0.016,
+          "llm_duration_ms": 0.0,
+          "planned_tool_calls": [],
+          "assistant_text_preview": "Рекомендація по замовленню ORD-1001 (VIP-клієнт Олена Коваленко, Ноутбук Ultrabook Pro 14):\n1. Деталі: доставлено 5 днів тому, сума 32 000 грн.\n2. Склади (із fallback-реплікою через збій вузла odesa): Київ — 0, Львів — 3, Одеса — 2, Дніпро — 1.\n3. По"
+        }
+      ]
+    },
+    "plan_execute_result": {
+      "agent_type": "Plan-and-Execute",
+      "query": "VIP-клієнт отримав пошкоджений товар у замовленні ORD-1001. 1) Перевір деталі замовлення; 2) Перевір наявність цього SKU на всіх складах (all) для можливої заміни; 3) Уточни в базі знань політику щодо пошкоджених товарів дорожче 5000 грн; 4) Розрахуй точну суму повернення та бонусів при способі store_credit. Повернення коштів поки НЕ виконуй — дай структуровану рекомендацію.",
+      "goal": "Провести повний аналіз пошкодженого замовлення ORD-1001, перевірити склади та розрахувати компенсацію",
+      "final_answer": "Комплексна рекомендація (Plan-and-Execute) для VIP-клієнта Олени Коваленко (ORD-1001):\n- Замовлення: Ноутбук Ultrabook Pro 14 (SKU-LAP2025), 32 000 грн, доставлено 5 днів тому.\n- Залишки для заміни (спрацював fallback на резервний склад через збій вузла odesa): Львів — 3 шт, Одеса — 2 шт, Дніпро — 1 шт (Київ — 0 шт).\n- Політика магазину: для пошкоджених товарів >5000 грн діє 100% повернення без утримань + 5% бонусу.\n- Розрахунок для store_credit: 32 000 грн повернення + 3 200 грн бонусів (5% пошкодження + 5% за store_credit).\n- Виконання фінансового повернення потребує підтвердження оператора (Human-in-the-Loop).",
+      "executed_steps_count": 2,
+      "replan_iterations": 2,
+      "past_steps": [
+        {
+          "step": "Отримати деталі замовлення ORD-1001 та перевірити наявність SKU-LAP2025 на всіх складах (all).",
+          "result": "Замовлення ORD-1001: VIP-клієнт Олена Коваленко, Ноутбук Ultrabook Pro 14 (SKU-LAP2025, 32 000 грн, 5 днів з доставки). Залишки через резервний fallback-склад: Київ — 0, Львів — 3, Одеса — 2, Дніпро — 1 (усього 6 шт)."
+        },
+        {
+          "step": "Уточнити в базі знань політику щодо пошкоджених товарів >5000 грн і розрахувати суму повернення при store_credit.",
+          "result": "Політика підтверджує 100% повернення без утримань + 5% бонусу за пошкоджений товар >5000 грн + 5% бонусу за store_credit. До повернення: 32 000 грн та 3 200 грн бонусів у store_credit."
+        }
+      ],
+      "tools_used": [
+        "get_order_details",
+        "check_inventory",
+        "search_knowledge_base",
+        "calculate_refund_eligibility"
+      ],
+      "elapsed_seconds": 0.015,
+      "trajectory": [
+        {
+          "timestamp": "2026-11-25T17:16:28.897856+00:00",
+          "node": "planner",
+          "duration_ms": 0.0,
+          "goal": "Провести повний аналіз пошкодженого замовлення ORD-1001, перевірити склади та розрахувати компенсацію",
+          "generated_plan": [
+            "Отримати деталі замовлення ORD-1001 та перевірити наявність SKU-LAP2025 на всіх складах (all).",
+            "Уточнити в базі знань політику щодо пошкоджених товарів >5000 грн і розрахувати суму повернення при store_credit."
+          ]
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.903329+00:00",
+          "node": "executor",
+          "executed_step": "Отримати деталі замовлення ORD-1001 та перевірити наявність SKU-LAP2025 на всіх складах (all).",
+          "duration_ms": 0.0,
+          "subagent_steps": 3,
+          "subagent_tools": [
+            "get_order_details",
+            "check_inventory"
+          ],
+          "result_preview": "Замовлення ORD-1001: VIP-клієнт Олена Коваленко, Ноутбук Ultrabook Pro 14 (SKU-LAP2025, 32 000 грн, 5 днів з доставки). Залишки через резервний fallback-склад: Київ — 0, Львів — 3, Одеса — 2, Дніпро — 1 (усього 6 шт)."
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.903329+00:00",
+          "node": "replanner",
+          "iteration": 1,
+          "duration_ms": 0.0,
+          "decision_action": "continue",
+          "reasoning": "Отримано деталі замовлення та залишки на складах (включно з резервним fallback); переходимо до перевірки політики та розрахунку суми.",
+          "remaining_plan": [
+            "Уточнити в базі знань політику щодо пошкоджених товарів >5000 грн і розрахувати суму повернення при store_credit."
+          ]
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.915409+00:00",
+          "node": "executor",
+          "executed_step": "Уточнити в базі знань політику щодо пошкоджених товарів >5000 грн і розрахувати суму повернення при store_credit.",
+          "duration_ms": 15.0,
+          "subagent_steps": 3,
+          "subagent_tools": [
+            "search_knowledge_base",
+            "calculate_refund_eligibility"
+          ],
+          "result_preview": "Політика підтверджує 100% повернення без утримань + 5% бонусу за пошкоджений товар >5000 грн + 5% бонусу за store_credit. До повернення: 32 000 грн та 3 200 грн бонусів у store_credit."
+        },
+        {
+          "timestamp": "2026-11-25T17:16:28.915409+00:00",
+          "node": "replanner",
+          "iteration": 2,
+          "duration_ms": 0.0,
+          "decision_action": "finish",
+          "reasoning": "Усі факти зібрано: деталі замовлення, залишки на 4 складах, правила бази знань та точний розрахунок компенсації.",
+          "remaining_plan": []
+        }
+      ]
+    }
+  },
+  "checkpoint_demo": {
+    "thread_id": "session-ord-1001",
+    "db_path": "C:\\Users\\vadim\\IdeaProjects\\python\\goit-python-1\\agents_hw03\\agent_checkpoints.db",
+    "turn_1_answer": "Замовлення ORD-1001: клієнт Олена Коваленко (VIP), Ноутбук Ultrabook Pro 14 (SKU-LAP2025), 32 000 грн, статус delivered.",
+    "snapshot_after_turn_1": {
+      "thread_id": "session-ord-1001",
+      "checkpoint_id": "1f1e8f3f-3c2b-69e0-8003-bc5298819095",
+      "next_nodes": [],
+      "messages_count": 4,
+      "steps": 2,
+      "termination_reason": "completed",
+      "pending_tool_calls": []
+    },
+    "restored_snapshot_before_turn_2": {
+      "thread_id": "session-ord-1001",
+      "checkpoint_id": "1f1e8f3f-3c2b-69e0-8003-bc5298819095",
+      "next_nodes": [],
+      "messages_count": 4,
+      "steps": 2,
+      "termination_reason": "completed",
+      "pending_tool_calls": []
+    },
+    "turn_2_answer": "Так, ноутбук Ultrabook Pro 14 (SKU-LAP2025 із замовлення ORD-1001) є в наявності на складах для обміну: Львів — 3 шт, Одеса — 2 шт (через резервний fallback), Дніпро — 1 шт.",
+    "snapshot_after_turn_2": {
+      "thread_id": "session-ord-1001",
+      "checkpoint_id": "1f1e8f3f-3c86-665f-8008-9457b77945d0",
+      "next_nodes": [],
+      "messages_count": 8,
+      "steps": 2,
+      "termination_reason": "completed",
+      "pending_tool_calls": []
+    }
+  },
+  "hitl_demo": {
+    "approve_interrupted": true,
+    "approve_pending_calls": [
+      {
+        "id": "h3_ORD-1002",
+        "name": "process_refund",
+        "args": {
+          "order_id": "ORD-1002",
+          "amount_uah": 4500.0,
+          "reason": "Пошкодження товару в замовленні ORD-1002",
+          "refund_method": "original_card"
+        }
+      }
+    ],
+    "approve_final_answer": "Повернення коштів успішно виконано після підтвердження оператора! Транзакція REF-0001 на суму 4 500 грн за замовленням ORD-1002 оформлена на картку original_card (зарахування 1–3 банківські дні).",
+    "reject_interrupted": true,
+    "reject_pending_calls": [
+      {
+        "id": "h3_ORD-1001",
+        "name": "process_refund",
+        "args": {
+          "order_id": "ORD-1001",
+          "amount_uah": 32000.0,
+          "reason": "Пошкодження товару в замовленні ORD-1001",
+          "refund_method": "original_card"
+        }
+      }
+    ],
+    "reject_final_answer": "Оператор відхилив автоматичне повернення коштів за замовленням ORD-1001 (сума перевищує 10 000 грн — потрібне фото пошкодження та схвалення керівника зміни). За правилами ескалації ви можете надати фото на escalation@shop-support.ua або обрати альтернативу: безкоштовний обмін зі складу Львів (3 шт у наявності) чи гарантійне обслуговування.",
+    "refund_ledger": [
+      {
+        "transaction_id": "REF-0001",
+        "order_id": "ORD-1002",
+        "customer_name": "Максим Шевченко",
+        "amount_uah": 4500.0,
+        "refund_method": "original_card",
+        "reason": "Пошкодження товару в замовленні ORD-1002",
+        "executed_at": "2026-11-25T17:16:29.079051+00:00"
+      }
+    ]
+  },
+  "async_react_demo": {
+    "agent_type": "AsyncReAct",
+    "thread_id": "async-demo-thread",
+    "query": "Перевір залишки товару SKU-HDP500 на складі odesa.",
+    "final_answer": "На складі Одеса (odesa) доступно 7 одиниць товару SKU-HDP500. Оскільки основний API складу був недоступний, автоматично спрацював fallback на резервну репліку.",
+    "steps": 2,
+    "checkpoint_id": "1f1e8f3f-3e5d-6d04-8003-d81d65730aae",
+    "elapsed_seconds": 0.047,
+    "trajectory": [
+      {
+        "timestamp": "2026-11-25T17:16:29.176070+00:00",
+        "node": "agent",
+        "step": 1,
+        "elapsed_sec": 0.031,
+        "llm_duration_ms": 0.0,
+        "planned_tool_calls": [
+          {
+            "name": "check_inventory",
+            "args": {
+              "sku": "SKU-HDP500",
+              "warehouse": "odesa"
+            }
+          }
+        ],
+        "assistant_text_preview": ""
+      },
+      {
+        "timestamp": "2026-11-25T17:16:29.178385+00:00",
+        "node": "safe_tools",
+        "step": 1,
+        "elapsed_sec": 0.031,
+        "tool_name": "check_inventory",
+        "tool_args": {
+          "sku": "SKU-HDP500",
+          "warehouse": "odesa"
+        },
+        "is_risky": false,
+        "duration_ms": 0.0,
+        "result": {
+          "status": "ok",
+          "data": {
+            "sku": "SKU-HDP500",
+            "requested_warehouse": "odesa",
+            "stock_by_warehouse": {
+              "odesa": 7
+            },
+            "total_available": 7,
+            "in_stock": true,
+            "recommended_warehouses": [
+              "odesa"
+            ],
+            "data_source": "backup_warehouse_replica",
+            "fallback_triggered": true,
+            "fallback_reason": "Основний API складу 'odesa' тимчасово не відповідає (503 Service Unavailable)."
+          }
+        }
+      },
+      {
+        "timestamp": "2026-11-25T17:16:29.178385+00:00",
+        "node": "agent",
+        "step": 2,
+        "elapsed_sec": 0.031,
+        "llm_duration_ms": 0.0,
+        "planned_tool_calls": [],
+        "assistant_text_preview": "На складі Одеса (odesa) доступно 7 одиниць товару SKU-HDP500. Оскільки основний API складу був недоступний, автоматично спрацював fallback на резервну репліку."
+      }
+    ]
+  },
+  "mermaid_diagrams": {
+    "react_graph": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tagent(agent)\n\tsafe_tools(safe_tools)\n\trisky_tools(risky_tools<hr/><small><em>__interrupt = before</em></small>)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> agent;\n\tagent -.-> __end__;\n\tagent -.-> risky_tools;\n\tagent -.-> safe_tools;\n\trisky_tools --> agent;\n\tsafe_tools --> agent;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+    "plan_execute_graph": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tplanner(planner)\n\texecutor(executor)\n\treplanner(replanner)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> planner;\n\texecutor --> replanner;\n\tplanner --> executor;\n\treplanner -.-> __end__;\n\treplanner -.-> executor;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n"
+  }
+}
